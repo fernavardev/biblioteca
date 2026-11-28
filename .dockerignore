@@ -1,16 +1,25 @@
-# Archivos compilados
+# Archivos generados
 target/
-
-# Git y entorno de desarrollo
 .git/
-.gitignore
+.github/
 .idea/
 .vscode/
 
-# Credenciales y wallet Oracle
+# Configuracion local
 .env
+.env.*
+!.env.example
+run-local.ps1
+
+# Oracle Wallet
 wallet/
 Wallet_*/
+*.sso
+*.p12
+*.jks
+*.pem
+*.key
 
 # Archivos temporales
 *.log
+*.tmp

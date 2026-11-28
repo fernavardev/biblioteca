@@ -6,8 +6,6 @@ services:
     env_file:
       - .env
     environment:
-      SPRING_DATASOURCE_URL: ${DB_URL}
-      SPRING_DATASOURCE_USERNAME: ${DB_USERNAME}
-      SPRING_DATASOURCE_PASSWORD: ${DB_PASSWORD}
+      TNS_ADMIN: /app/wallet
     volumes:
       - ./wallet:/app/wallet:ro

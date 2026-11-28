@@ -31,3 +31,16 @@ build/
 
 ### VS Code ###
 .vscode/
+
+# Oracle Wallet y credenciales
+wallet/
+Wallet_*/
+*.sso
+*.p12
+*.jks
+*.pem
+*.key
+.env
+.env.*
+!.env.example
+run-local.ps1
