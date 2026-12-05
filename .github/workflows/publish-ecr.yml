@@ -2,6 +2,9 @@ name: Test, publish and deploy API to EC2
 
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - main
 
 permissions:
   contents: read
@@ -11,7 +14,15 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  sonarqube:
+    name: SonarQube quality gate
+    uses: ./.github/workflows/sonarqube.yml
+    permissions:
+      contents: read
+      id-token: write
+
   publish:
+    needs: sonarqube
     name: Test and publish API image
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
