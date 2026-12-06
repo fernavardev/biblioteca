@@ -1,0 +1,89 @@
+{
+    "info": {
+        "name": "Biblioteca API",
+        "description": "Coleccion de operaciones CRUD del microservicio Biblioteca.",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    },
+    "variable": [
+        {
+            "key": "baseUrl",
+            "value": "http://localhost:8080",
+            "type": "string"
+        },
+        {
+            "key": "libroId",
+            "value": "1",
+            "type": "string"
+        }
+    ],
+    "item": [
+        {
+            "name": "Listar libros",
+            "request": {
+                "method": "GET",
+                "header": [],
+                "url": "{{baseUrl}}/libros"
+            }
+        },
+        {
+            "name": "Obtener libro por ID",
+            "request": {
+                "method": "GET",
+                "header": [],
+                "url": "{{baseUrl}}/libros/{{libroId}}"
+            }
+        },
+        {
+            "name": "Guardar libro",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n    \"titulo\": \"El Hobbit\",\n    \"autor\": \"J. R. R. Tolkien\",\n    \"anioPublicacion\": 1937,\n    \"genero\": \"Fantasia\"\n}",
+                    "options": {
+                        "raw": {
+                            "language": "json"
+                        }
+                    }
+                },
+                "url": "{{baseUrl}}/libros"
+            }
+        },
+        {
+            "name": "Actualizar libro",
+            "request": {
+                "method": "PUT",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n    \"titulo\": \"El Hobbit\",\n    \"autor\": \"J. R. R. Tolkien\",\n    \"anioPublicacion\": 1937,\n    \"genero\": \"Fantasia epica\"\n}",
+                    "options": {
+                        "raw": {
+                            "language": "json"
+                        }
+                    }
+                },
+                "url": "{{baseUrl}}/libros/{{libroId}}"
+            }
+        },
+        {
+            "name": "Eliminar libro",
+            "request": {
+                "method": "DELETE",
+                "header": [],
+                "url": "{{baseUrl}}/libros/{{libroId}}"
+            }
+        }
+    ]
+}
